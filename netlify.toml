@@ -1,0 +1,4 @@
+# Plain static site: nothing to build.
+[build]
+  command = ""
+  publish = "."
