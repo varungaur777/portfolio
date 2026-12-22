@@ -2,3 +2,7 @@
 [build]
   command = ""
   publish = "."
+
+# The Netlify project was set up for the old Next.js site. Skip that plugin here.
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
