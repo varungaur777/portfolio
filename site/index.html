@@ -27,8 +27,15 @@ header{grid-column:2;padding:0 var(--pad);display:flex;justify-content:space-bet
 header strong{white-space:nowrap}@media(min-width:801px) and (max-width:1200px){header{padding-inline:var(--s3)}nav{gap:14px}nav a{font-size:15px}nav a[href="#tools"]{display:none}}
 @media(max-width:360px){.btn{padding:0 var(--s2)}#pause{min-width:92px}}
 </style>
-<main><section id="top"><header><strong>Varun Gaur</strong><nav aria-label="Main"><a href="#ads" class="k">Ads</a><a href="#commercials">Commercials</a><a href="#stills">Statics</a><a href="#films">Films</a><a href="#tools">Tools</a><a href="#contact" class="k">Contact</a></nav></header>
+<main><section id="top"><header><strong>Varun Gaur</strong><nav aria-label="Main"><a href="#films" class="k">Films</a><a href="#ads" class="k">Ads</a><a href="#commercials">Commercials</a><a href="#stills">Statics</a><a href="#tools">Tools</a><a href="#contact" class="k">Contact</a></nav></header>
 <div class="shot"><video id="hi" src="hook/top-r2.mp4" poster="img/top-r2.jpg" muted playsinline autoplay loop aria-hidden="true"></video></div><div class="say"><h1>Would you stop scrolling?</h1><div id="num" aria-hidden="true">3</div><div><p>I’m Varun Gaur. I make AI video ads, commercials and films.</p><div class="row"><a class="btn solid" id="watch" href="#ads">Watch this ad</a><button class="btn" id="pause">Pause</button></div></div></div><div id="bar"></div></section>
+
+<style>
+#films{background:var(--ink);color:var(--bg);padding-block:var(--s8) var(--s14)}#films .m{color:#c9c3bb}#films .in{max-width:1100px}.fl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--s3);margin-top:var(--s4);align-items:start}.fc{position:relative}.fc:first-child{grid-row:1/3}.fc a{display:block;text-decoration:none}.fc .pic{position:relative;aspect-ratio:var(--r);margin-bottom:12px}.fc video{display:block;width:100%;height:100%;object-fit:cover}.fc .tag{position:absolute;left:12px;bottom:12px;background:var(--ink);color:var(--bg);padding:8px 14px;font-weight:700;font-size:var(--t0)}
+.snd{position:absolute;top:12px;right:12px;min-height:44px;padding:0 14px;border:0;background:var(--ink);color:var(--bg);font:700 var(--t0)/1 Archivo,"Helvetica Neue",Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+@media(max-width:800px){#films{padding-inline:0}#films h2,.fc h3,.fc .m{padding-inline:var(--pad)}.fl{grid-template-columns:minmax(0,1fr);gap:var(--s6)}.fc:first-child{grid-row:auto}.fc.first{order:-1}}
+</style>
+<section id="films"><div class="in"><h2>Films</h2><div class="fl" id="fl"></div></div></section>
 
 <style>
 .how{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--s8);align-items:center}.three .f img{height:100%}.three{display:grid;grid-template:auto 30px auto/repeat(3,minmax(0,1fr));gap:var(--s2)}.three>div{display:contents}.three .f{grid-row:1;aspect-ratio:9/16;overflow:hidden}.three p{grid-row:3}.three b{display:block;color:var(--ink);font-size:var(--t2);font-weight:800;line-height:1.2}.three .pen{position:static;grid-area:2/1/3/4;width:100%;height:30px;clip-path:inset(-9px 100% -9px 0)}.three .pen path{stroke-dasharray:none;vector-effect:non-scaling-stroke}.three.on .pen{clip-path:inset(-9px -9px -9px 0);transition:clip-path 1.1s var(--out)}
@@ -64,12 +71,6 @@ a:active .pic img{transform:scale(.98)}@media(hover:hover) and (pointer:fine){a:
 @media(hover:hover) and (pointer:fine){#stills button:hover img{transform:scale(1.03)}}@media(max-width:800px){#stills .reel button{width:64vw}#stills .wide button{width:84vw}}
 </style>
 <section id="stills"><div class="in"><h2>Static ads</h2><p class="lead">One picture, one line, one idea you get before you scroll past. Tap any of them to see it full size.</p></div><div id="st"></div><div class="in"><p class="m" style="margin-top:var(--s4)">The Hollow Socks ads are my own spec work. The brand didn’t commission them.</p></div></section>
-
-<style>
-#films{background:var(--ink);color:var(--bg)}#films .m{color:#c9c3bb}.fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s3);margin-top:var(--s6)}.fl a{text-decoration:none}.fl a .pic{aspect-ratio:16/9;margin-bottom:var(--s2)}.fl a:first-child{grid-row:1/3;display:flex;flex-direction:column}.fl a:first-child .pic{aspect-ratio:auto;flex:1;height:0}
-@media(max-width:800px){.fl{grid-template-columns:minmax(0,1fr)}.fl a:first-child{grid-row:auto}.fl a:first-child .pic{aspect-ratio:4/5;flex:none;height:auto}}
-</style>
-<section id="films"><div class="in"><h2>Films</h2><div class="fl" id="fl"></div></div></section>
 
 <style>
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s8)}.two p+p{margin-top:var(--s2)}.two .p{margin-top:var(--s3);max-width:56ch}.rows{border-top:5px solid var(--ink)}.rows>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px var(--s3);padding:20px 0;border-bottom:1px solid var(--line)}.rows dt{font-weight:800}
@@ -114,9 +115,10 @@ const rooms=[
  {k:'panda',t:'Panda Tea',d:'Mascot commercial',g:'#5f3820',c:'#ffe9cf',mp4:'video/panda.mp4'},
  {k:'foam',t:'Foam Wash',d:'Car interior cleaner',g:'#c8cdcf',c:'#15202b',mp4:'video/foam.mp4'},
  {k:'tshirt',t:'T-shirt campaign',d:'Streetwear',g:'#0f6f86',c:'#ffffff',mp4:'video/tshirt.mp4'}];
+// FILMS. On a phone "first" goes on top. A film needs its own mp4 to play by itself.
 const films=[
  {k:'kaal',t:'Kaal Bhairav',d:'A night journey through Kashi',mp4:'video/kaal.mp4'},
- {k:'order',t:'The Order',d:'One seller, one long night',mp4:'video/order.mp4',r:16/9},
+ {k:'order',t:'The Order',d:'One seller, one long night',mp4:'video/order.mp4',r:16/9,first:1},
  {k:'pukar',t:'Pukar',d:'Hindi short film',id:'1WVAu8AKnaVs0mDhMeKM6m3bP-_Jmby3U',r:16/9}];
 const hooks=[['r2','#ff4b1f'],['t08','#ffb01f'],['a2','#2bb5ff'],['t13','#ff4b1f'],['u2','#ffd60a'],['r5','#2bb5ff'],['u5','#ff4b1f'],['w4','#f7a8b8']];
 const $=i=>document.getElementById(i),quiet=matchMedia('(prefers-reduced-motion:reduce)').matches,inClaude=/claude/.test(location.hostname);
@@ -128,7 +130,13 @@ for(const [id,l,n] of [['scent',scent,'fragrance'],['food',food,'food']])if(l.le
 $('st').innerHTML=stills.map(([a,n,w,l])=>`<div class="set2"><div class="in bar2"><h3>${a}</h3><div class="nav"><button data-go="-1" aria-label="Back">${arrow('M13 3 6 10l7 7')}</button><button data-go="1" aria-label="More">${arrow('m7 3 7 7-7 7')}</button></div></div><div class="reel ${w}" tabindex="-1">${l.map((k,i)=>`<button data-ad="${k}" aria-label="Open ${n} ${i+1} of ${l.length}"><img src="img/${k}-s.jpg" alt="" loading="lazy"></button>`).join('')}</div></div>`).join('');
 for(const z of ['sets','st'])$(z).addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const x=b.closest('.set,.set2').querySelector('.reel');x.scrollBy({left:b.dataset.go*x.clientWidth*.8,behavior:quiet?'auto':'smooth'})}});
 const aim=(a,v)=>{a.href=url(v);a.dataset.k=v.k;v.mp4?a.removeAttribute('target'):a.target='_blank'};
-$('fl').innerHTML=films.map(v=>`<a href="${url(v)}" data-k="${v.k}" ${v.mp4?'':'target="_blank" rel="noopener"'} aria-label="Play ${v.t}"><span class="pic"><img src="img/${v.k}.jpg" alt="" loading="lazy"></span><h3>${v.t}</h3><p class="m">${v.d}</p></a>`).join('');
+$('fl').innerHTML=films.map(v=>`<div class="fc${v.first?' first':''}" style="--r:${v.r||9/16}"><a href="${url(v)}" data-k="${v.k}" ${v.mp4?'':'target="_blank" rel="noopener"'} aria-label="Play ${v.t} full screen"><span class="pic">${v.mp4?`<video src="${v.mp4}" poster="img/${v.k}.jpg" muted loop playsinline preload="none"></video>`:`<img src="img/${v.k}.jpg" alt="" loading="lazy"><span class="tag">Play film</span>`}</span><h3>${v.t}</h3><p class="m">${v.d}</p></a>${v.mp4?'<button class="snd" >Unmute</button>':''}</div>`).join('');
+// Films: on a phone the one in the middle of the screen plays and stops when it leaves. With a mouse they play on hover.
+let loud=false;const cards=[...document.querySelectorAll('.fc')].filter(c=>c.querySelector('video')),hover=matchMedia('(hover:hover) and (pointer:fine)').matches,saver=navigator.connection&&navigator.connection.saveData;
+const roll=c=>{const v=c.querySelector('video');if($('player').open)return;cards.forEach(x=>x!==c&&x.querySelector('video').pause());v.muted=!loud;v.play().catch(e=>{if(e.name==='NotAllowedError'&&!v.muted){setLoud(false);v.play().catch(()=>{})}})};
+const setLoud=on=>{loud=on;cards.forEach(c=>{const b=c.querySelector('.snd');c.querySelector('video').muted=!on;b.textContent=on?'Mute':'Unmute'})};
+cards.forEach(c=>{const v=c.querySelector('video');c.querySelector('.snd').onclick=()=>{setLoud(!loud);if(v.paused)roll(c)};if(hover){c.addEventListener('mouseenter',()=>quiet||roll(c));c.addEventListener('mouseleave',()=>v.pause());c.addEventListener('focusin',()=>quiet||roll(c));c.addEventListener('focusout',e=>c.contains(e.relatedTarget)||v.pause())}});
+const mid=new IntersectionObserver(s=>s.forEach(e=>{e.target.mid=e.isIntersecting;if(!e.isIntersecting)e.target.querySelector('video').pause();else if(!hover&&!quiet&&!saver)roll(e.target)}),{rootMargin:hover?'0px':'-48% 0px -48% 0px'});cards.forEach(c=>mid.observe(c));
 // Clips load and play only while they are on screen.
 const play=v=>{if(quiet)return;if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})};
 const auto=new IntersectionObserver(s=>s.forEach(e=>{e.target.on=e.isIntersecting;e.isIntersecting&&!$('player').open?play(e.target):e.target.pause()}),{rootMargin:'0px 80px',threshold:.15});document.querySelectorAll('video[data-auto]').forEach(v=>auto.observe(v));
@@ -145,10 +153,10 @@ const tick=now=>{const d=Math.min(now-last,100);last=now;if(seen&&!stop&&!$('pla
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe($('top'));
 const io=new IntersectionObserver(s=>s.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.45});document.querySelectorAll('.draw').forEach(e=>io.observe(e));
 // Player. Ads get Next, so a visitor can go through every hook for a product.
-let list=null,at=0;const film=document.querySelector('.film video'),stopAll=()=>{film.pause();document.querySelectorAll('video[data-auto],#hi').forEach(v=>v.pause())};
+let list=null,at=0;const film=document.querySelector('.film video'),stopAll=()=>{film.pause();document.querySelectorAll('video[data-auto],#hi,.fc video').forEach(v=>v.pause())};
 const show=v=>{$('player').style.setProperty('--r',v.r||9/16);$('pt').textContent=list?`${at+1} of ${list.length}`:v.t;$('nx').hidden=!list||list.length<2;$('nx').textContent=v.img?'Next':'Next ad';$('pv').innerHTML=v.img?`<img src="${v.img}" alt="${v.k[0]=='h'?'Hollow Socks concept ad':'ISN news graphic'}" style="height:auto;aspect-ratio:var(--r)">`:v.mp4?`<video src="${v.mp4}" controls autoplay playsinline></video>`:`<iframe src="https://drive.google.com/file/d/${v.id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${v.t}"></iframe>`;if(!$('player').open){stopAll();$('player').showModal()}};
 $('nx').onclick=()=>{at=(at+1)%list.length;show(get(list[at]))};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ad]');if(b){list=[...b.parentNode.children].map(x=>x.dataset.ad);at=list.indexOf(b.dataset.ad);return show(get(list[at]))}
  const a=e.target.closest('a[data-k]');if(!a||e.metaKey||e.ctrlKey)return;const v=get(a.dataset.k);if(!v.mp4&&inClaude)return;e.preventDefault();list=null;show(v)});
-$('player').addEventListener('close',()=>{$('pv').innerHTML='';document.querySelectorAll('video[data-auto]').forEach(v=>v.on&&play(v));if(!stop)$('hi').play().catch(()=>{})});
+$('player').addEventListener('close',()=>{$('pv').innerHTML='';document.querySelectorAll('video[data-auto]').forEach(v=>v.on&&play(v));if(!hover&&!quiet&&!saver){const c=cards.find(x=>x.mid);c&&roll(c)}if(!stop)$('hi').play().catch(()=>{})});
 }</script></body></html>
