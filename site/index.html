@@ -118,8 +118,8 @@ const rooms=[
 // FILMS. On a phone "first" goes on top. A film needs its own mp4 to play by itself.
 const films=[
  {k:'kaal',t:'Kaal Bhairav',d:'A night journey through Kashi',mp4:'video/kaal.mp4'},
- {k:'order',t:'The Order',d:'One seller, one long night',mp4:'video/order.mp4',r:16/9,first:1},
- {k:'pukar',t:'Pukar',d:'Hindi short film',id:'1WVAu8AKnaVs0mDhMeKM6m3bP-_Jmby3U',r:16/9}];
+ {k:'pukar',t:'Pukar',d:'Hindi short film',mp4:'video/pukar.mp4',r:16/9,first:1},
+ {k:'order',t:'The Order',d:'One seller, one long night',mp4:'video/order.mp4',r:16/9}];
 const hooks=[['r2','#ff4b1f'],['t08','#ffb01f'],['a2','#2bb5ff'],['t13','#ff4b1f'],['u2','#ffd60a'],['r5','#2bb5ff'],['u5','#ff4b1f'],['w4','#f7a8b8']];
 const $=i=>document.getElementById(i),quiet=matchMedia('(prefers-reduced-motion:reduce)').matches,inClaude=/claude/.test(location.hostname);
 const vids=[...rooms,...films],get=k=>vids.find(v=>v.k===k)||(/^(hs|isn)/.test(k)?{k,t:'Ad',img:`img/${k}.jpg`,r:k[0]=='h'?2/3:3/2}:{k,t:'Ad',mp4:`ads/${k}.mp4`}),url=v=>v.mp4||`https://drive.google.com/file/d/${v.id}/view`;
