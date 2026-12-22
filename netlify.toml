@@ -1,7 +1,7 @@
-# Plain static site: nothing to build.
+# Plain static site in the "site" folder: nothing to build.
 [build]
-  command = ""
-  publish = "."
+  command = "echo 'static site, nothing to build'"
+  publish = "site"
 
 # The Netlify project was set up for the old Next.js site. Skip that plugin here.
 [build.environment]
